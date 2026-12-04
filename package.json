@@ -1,0 +1,20 @@
+{
+  "name": "deckpunch-messy-notes-to-slides",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Punch messy meeting notes, markdown outlines, and bullet dumps into polished multi-theme slide decks with speaker notes, keyboard nav, and one-click HTML/PDF export.",
+  "scripts": {
+    "test": "node --test tests/parser.test.mjs",
+    "start": "npx --yes serve public -p 4173"
+  },
+  "keywords": [
+    "slides",
+    "markdown",
+    "presentation",
+    "notes-to-deck",
+    "indie-saas"
+  ],
+  "author": "Sunzzx",
+  "license": "MIT"
+}

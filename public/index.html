@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DeckPunch — Messy Notes → Polished Slides</title>
+  <meta name="description" content="Punch messy meeting notes, markdown outlines, and bullet dumps into multi-theme slide decks with speaker notes and one-click HTML/PDF export. Free in-browser." />
+  <meta name="theme-color" content="#0b1020" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1020'/%3E%3Cpath d='M14 40 L32 12 L50 40 Z' fill='none' stroke='%237c9cff' stroke-width='4'/%3E%3Ccircle cx='32' cy='44' r='4' fill='%2322d3ee'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">◈</span>
+      <div>
+        <strong>DeckPunch</strong>
+        <span class="tag">messy notes → slides</span>
+      </div>
+    </div>
+    <nav class="top-actions">
+      <span id="usagePill" class="pill" title="Free generations today">3 free left</span>
+      <button type="button" class="btn ghost" id="waitlistBtn">Waitlist</button>
+      <button type="button" class="btn pro" id="proBtn">Unlock Pro — $12</button>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <section class="panel editor-panel">
+      <div class="panel-head">
+        <h1>Punch a deck from raw notes</h1>
+        <p class="lede">Paste markdown, meeting bullets, or a chaotic outline. DeckPunch detects headings, bullets, and <code>Note:</code> speaker lines — then ships a themed deck you can present or export.</p>
+      </div>
+
+      <label class="field-label" for="notesInput">Source notes</label>
+      <textarea id="notesInput" spellcheck="true" placeholder="# Product Review
+## Wins
+- Shipped webhook replay
+- Cut p95 by 18%
+Note: Emphasize customer quotes on slide 2
+
+## Risks
+1. On-call load
+2. Docs drift
+---
+## Ask
+- Hire one contractor
+- Freeze scope until Friday"></textarea>
+
+      <div class="toolbar">
+        <label class="select-wrap">
+          <span>Theme</span>
+          <select id="themeSelect" aria-label="Theme">
+            <option value="midnight">Midnight Pro</option>
+            <option value="linear">Linear Light</option>
+            <option value="academic">Academic Serif</option>
+            <option value="pitch">Pitch Neon</option>
+            <option value="forest">Forest Brief</option>
+          </select>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="notesToggle" checked />
+          Include speaker notes
+        </label>
+        <div class="toolbar-spacer"></div>
+        <button type="button" class="btn ghost" id="sampleBtn">Load sample</button>
+        <button type="button" class="btn ghost" id="clearBtn">Clear</button>
+        <button type="button" class="btn primary" id="punchBtn">Punch Deck</button>
+      </div>
+
+      <div id="metaBar" class="meta-bar" hidden></div>
+      <div id="errorBanner" class="error-banner" hidden role="alert"></div>
+    </section>
+
+    <section class="panel preview-panel">
+      <div class="preview-head">
+        <h2>Live deck</h2>
+        <div class="preview-actions">
+          <button type="button" class="btn ghost sm" id="prevSlide" disabled>←</button>
+          <span id="slidePos" class="slide-pos">0 / 0</span>
+          <button type="button" class="btn ghost sm" id="nextSlide" disabled>→</button>
+          <button type="button" class="btn ghost sm" id="presentBtn" disabled>Present</button>
+          <button type="button" class="btn ghost sm" id="exportHtmlBtn" disabled>Export HTML</button>
+          <button type="button" class="btn ghost sm" id="exportPdfBtn" disabled>Print / PDF</button>
+        </div>
+      </div>
+      <div id="previewStage" class="preview-stage empty">
+        <div class="empty-state">
+          <p>Your slides will appear here.</p>
+          <p class="muted">Tip: separate sections with <code>#</code> headings or <code>---</code>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="features">
+    <article>
+      <h3>Zero upload</h3>
+      <p>Parsing runs entirely in your browser. Notes never hit a server.</p>
+    </article>
+    <article>
+      <h3>Speaker-ready</h3>
+      <p>Lines like <code>Note:</code> or <code>Speaker:</code> become presenter asides.</p>
+    </article>
+    <article>
+      <h3>Export anywhere</h3>
+      <p>Self-contained HTML with keyboard nav, plus browser Print → PDF.</p>
+    </article>
+  </section>
+
+  <footer class="site-foot">
+    <p>DeckPunch · Freemium utility by <a href="https://github.com/Sunzzx" rel="noopener">Sunzzx</a> · <a href="https://github.com/Sunzzx/deckpunch-messy-notes-to-slides" rel="noopener">Source</a></p>
+  </footer>
+
+  <!-- Paywall modal -->
+  <div id="paywall" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="paywallTitle">
+      <button type="button" class="modal-close" id="paywallClose" aria-label="Close">×</button>
+      <h2 id="paywallTitle">Free punches used up</h2>
+      <p>You’ve hit today’s 3 free deck generations. Unlock <strong>DeckPunch Pro</strong> for unlimited punches, all themes, and priority export presets.</p>
+      <ul class="pro-list">
+        <li>Unlimited daily generations</li>
+        <li>All 5 themes forever</li>
+        <li>Local Pro flag (no account required)</li>
+      </ul>
+      <a class="btn primary block" id="checkoutLink" href="https://buy.stripe.com/test_eVaeVxg7C7X6gJG144" target="_blank" rel="noopener">Buy Pro — $12 lifetime</a>
+      <button type="button" class="btn ghost block" id="simulatePro">I already paid — unlock locally</button>
+      <p class="fine">Test checkout link for Day-1 monetization hook. Production swaps to live Stripe/Lemon.</p>
+    </div>
+  </div>
+
+  <!-- Waitlist modal -->
+  <div id="waitlist" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="waitTitle">
+      <button type="button" class="modal-close" id="waitClose" aria-label="Close">×</button>
+      <h2 id="waitTitle">Join the Pro waitlist</h2>
+      <p>Get launch codes, team seats, and Notion/Obsidian import when they ship.</p>
+      <form id="waitForm" class="wait-form">
+        <label class="field-label" for="waitEmail">Email</label>
+        <input id="waitEmail" name="email" type="email" required placeholder="you@company.com" autocomplete="email" />
+        <button type="submit" class="btn primary block">Save my spot</button>
+      </form>
+      <p id="waitThanks" class="thanks" hidden>You’re on the list. We’ll ping you from this device’s local lead vault.</p>
+    </div>
+  </div>
+
+  <iframe id="exportFrame" title="export" hidden></iframe>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
